@@ -1,0 +1,17 @@
+// ZCode (Z.ai / Zhipu AI, 智谱) — official domains confirmed by documentation.
+// Fixation sources (date 2026-11-15):
+//   - https://docs.z.ai/guides/overview/quick-start.md — global API
+//     https://api.z.ai/api/paas/v4/;
+//   - https://docs.bigmodel.cn/cn/guide/start/quick-start.md — Chinese API
+//     https://open.bigmodel.cn/api/paas/v4/chat/completions;
+//   - https://docs.bigmodel.cn/ — the bigmodel.cn platform.
+// The legacy domain api.zhipuai.cn is not confirmed in the current
+// documentation — not included in the list. Third-party aggregators
+// are not used.
+z.ai
+chat.z.ai
+docs.z.ai
+api.z.ai
+bigmodel.cn
+open.bigmodel.cn
+docs.bigmodel.cn

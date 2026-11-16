@@ -1,0 +1,50 @@
+{
+  "$comment": "Evidence base for verifying the network attribution of KIMI (Moonshot AI) and ZCode (Z.ai/Zhipu). Collected manually on 2026-11-15; the update_lists.sh script refreshes only the endpoint resolutions. AS names — via RIPEstat as-overview; whois — via RIPEstat whois; PTR — via DoH. Third-party aggregators (ipinfo/third-party lists) are not used as data sources.",
+  "verified_date": "2026-11-15",
+  "conclusion": {
+    "own_announced_prefixes_kimi": false,
+    "own_announced_prefixes_zcode": false,
+    "rationale": "Neither Moonshot AI nor Zhipu/Z.AI has own verifiable announced prefixes: all the infrastructure is hosted on Alibaba Cloud (AS37963/AS45102/AS24429), ChinaNet/China Telecom IDC (AS134760/AS23724), Cloudflare and Vercel. *_cidr_ipv4.txt lists with own prefixes cannot exist; domains and current endpoint-/32s are published."
+  },
+  "discovery_attempts": {
+    "peeringdb_api": {
+      "urls": [
+        "https://www.peeringdb.com/api/net?name__contains=moonshot",
+        "https://www.peeringdb.com/api/net?name__contains=zhipu",
+        "https://www.peeringdb.com/api/net?name__contains=z.ai"
+      ],
+      "result": "empty (no records)",
+      "date": "2026-11-15"
+    },
+    "bgp_tools_search": {
+      "urls": ["https://bgp.tools/search?q=Moonshot", "https://bgp.tools/search?q=Zhipu"],
+      "result": "the pages are served (HTTP 200), the results are rendered by JS — cannot be extracted; no ASN records in the HTML",
+      "date": "2026-11-15"
+    },
+    "web_search": {
+      "result": "bgp.he.net/ipinfo/PeeringDB contain no records under the names Moonshot AI / Zhipu AI; the services publish no official CIDR lists",
+      "date": "2026-11-15"
+    }
+  },
+  "rejected_claims": [
+    {
+      "claim": "38.145.202.0/24 is linked to Moonshot AI (a bgp.tools search snippet fragment)",
+      "verification": "RIPEstat prefix-overview: origin AS18978 ENZUINC-US (Enzu Inc), whois: NetName=ENZU-CGNT-NET-1, Organization=Cogent Communications; PTR 38.145.202.12 = us1.node.check-host.net (a check-host.net monitoring node), 38.145.202.13 = scalabledns.com",
+      "verdict": "refuted — has nothing to do with Moonshot AI; not included in the lists",
+      "date": "2026-11-15"
+    }
+  ],
+  "endpoint_infrastructure": [
+    {"domain": "api.moonshot.cn", "ip_sample": "8.147.223.37", "prefix": "8.147.192.0/18", "asns": ["AS37963 ALIBABA-CN-NET - Hangzhou Alibaba Advertising Co.,Ltd."], "classification": "Aliyun anti-DDoS (CNAME *.aliyunddos1022.com)"},
+    {"domain": "kimi.com / kimi.moonshot.cn / platform.moonshot.cn", "ip_sample": "103.143.17.156", "prefix": "103.143.16.0/23", "asns": ["AS134760 ChinaNet-Hebei-Shijiazhuang-IDC"], "classification": "a Chinese anti-DDoS provider (whois: Hebei Sea Whale Technology Co. Ltd., netname HJ-HIDDOS)"},
+    {"domain": "www.kimi.com / moonshot.ai / api.moonshot.ai / api.kimi.ai", "ip_sample": "104.18.28.136", "prefix": "104.18.0.0/15 (Cloudflare)", "asns": ["AS13335 Cloudflare"], "classification": "Cloudflare (shared CDN)"},
+    {"domain": "api.z.ai", "ip_sample": "47.245.170.100", "prefix": "47.245.128.0/18", "asns": ["AS45102 ALIBABA-CN-NET - Alibaba (US) Technology Co., Ltd."], "classification": "Aliyun Global Accelerator (CNAME *.aliyunga0017.com)"},
+    {"domain": "z.ai", "ip_sample": "8.216.131.99", "prefix": "8.216.128.0/18", "asns": ["AS45102"], "classification": "Alibaba"},
+    {"domain": "chat.z.ai", "ip_sample": "43.109.31.178", "prefix": "43.109.31.0/24", "asns": ["AS24429 Taobao - Zhejiang Taobao Network Co.,Ltd (Alibaba)"], "classification": "Alibaba"},
+    {"domain": "docs.z.ai", "ip_sample": "76.76.21.98", "prefix": "76.76.21.0/24 (Vercel)", "asns": ["Vercel"], "classification": "Vercel (shared docs hosting, Mintlify/Vercel)"},
+    {"domain": "open.bigmodel.cn", "ip_sample": "47.254.134.77", "prefix": "Alibaba", "asns": ["AS45102/AS37963"], "classification": "Alibaba"},
+    {"domain": "bigmodel.cn", "ip_sample": "60.205.172.105", "prefix": "60.205.128.0/17", "asns": ["AS37963"], "classification": "Aliyun China"},
+    {"domain": "api.zhipuai.cn", "ip_sample": "117.50.179.92", "prefix": "117.50.160.0/19", "asns": ["AS23724 CHINANET-IDC-BJ-AP", "AS4808"], "classification": "legacy domain, not confirmed in the current documentation — excluded from the lists"}
+  ],
+  "tools": ["RIPEstat data API (stat.ripe.net)", "Google DoH (dns.google/resolve)", "Cloudflare DoH (cloudflare-dns.com/dns-query)", "PeeringDB API", "WebSearch"]
+}

@@ -1,0 +1,3 @@
+# Local temporary generator artifacts (absent in CI; only results are committed)
+scripts/.tmp/
+*.tmp

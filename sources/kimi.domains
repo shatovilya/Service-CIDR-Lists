@@ -1,0 +1,21 @@
+// KIMI (Moonshot AI, 月之暗面) — official domains confirmed by documentation.
+// Fixation sources (date 2026-11-15):
+//   - https://platform.kimi.com/docs/api/authentication — API base URL
+//     https://api.moonshot.cn/v1 (the docs migrated from platform.moonshot.cn,
+//     which serves a 301 to platform.kimi.com);
+//   - https://platform.kimi.ai/docs/get-your-api-key — global API
+//     https://api.moonshot.ai/v1;
+//   - https://www.kimi.com/code/docs/en — Kimi Code overseas endpoint
+//     https://api.kimi.ai/coding/.
+// Only domains mentioned in official documentation or being the company's
+// official products are included. Third-party aggregators are not used.
+api.moonshot.cn
+api.moonshot.ai
+api.kimi.ai
+platform.kimi.com
+platform.kimi.ai
+platform.moonshot.cn
+kimi.com
+www.kimi.com
+kimi.moonshot.cn
+moonshot.ai
