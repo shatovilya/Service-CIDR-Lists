@@ -1,0 +1,6 @@
+// Bitdefender — the official website and products of Bitdefender.
+// Fixation source (date 2026-11-17):
+//   - https://www.bitdefender.com/ — the main domain; its subdomains
+//     (www., support., cloud.gravityzone., etc.) are covered by it as well.
+// Added at the user's request — the address to open via podkop.
+bitdefender.com
