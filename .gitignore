@@ -1,3 +1,6 @@
 # Local temporary generator artifacts (absent in CI; only results are committed)
 scripts/.tmp/
 *.tmp
+
+# Local tooling state (not repo content)
+.mimosa/
