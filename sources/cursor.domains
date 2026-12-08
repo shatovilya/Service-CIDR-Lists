@@ -1,0 +1,76 @@
+// Cursor (Anysphere) + Grok / xAI (SpaceXSI) — official domains confirmed by documentation.
+// Combined into a single service: Grok Build (docs.grok.com) is a Cursor-based IDE by
+// SpaceXSI; its required domains include both *.cursor.sh hosts and Grok/xAI hosts.
+//
+// Fixation sources (date 2026-12-08; cursor.com is unreachable directly
+// from this network — Wayback Machine snapshots were used):
+//   - https://cursor.com/docs/enterprise/network-configuration — Cursor IDE
+//     Required Domains (snapshot 2026-09-24);
+//   - https://docs.grok.com/build/agents-window/enterprise/network-configuration —
+//     Grok Build network configuration (snapshot 2026-12-03);
+//   - https://docs.grok.com/x-subscription/sign-in-domains — Grok sign-in
+//     domains (snapshot 2026-12-02): accounts.x.ai, accounts.spacexsi.com,
+//     auth.grok.com, auth.grokusercontent.com, console.x.ai, docs.grok.com,
+//     status.x.ai.
+// Cursor cloud agent egress IPs (ips.json) — a separate static file
+// Cursor/cursor_agent_egress_ipv4.txt; xAI / X Corp own announced prefixes
+// (AS63179) — Cursor/xai_own_prefixes_ipv4.txt (see evidence).
+//
+// Suffixes (match subdomains in domain-based routing):
+cursor.com
+cursor.sh
+cursorapi.com
+cursor-cdn.com
+cursorvm.com
+grok.com
+x.ai
+grokusercontent.com
+grokipedia.com
+spacexsi.com
+// Granular Cursor hosts from the official documentation (for endpoint IP resolution):
+api2.cursor.sh
+api3.cursor.sh
+api4.cursor.sh
+api5.cursor.sh
+agent.api5.cursor.sh
+agent.global.api5.cursor.sh
+agent.us.api5.cursor.sh
+agentn.api5.cursor.sh
+agentn.global.api5.cursor.sh
+agentn.us.api5.cursor.sh
+adminportal42.cursor.sh
+repo42.cursor.sh
+us-asia.gcpp.cursor.sh
+us-eu.gcpp.cursor.sh
+us-only.gcpp.cursor.sh
+authenticate.cursor.sh
+authentication.cursor.sh
+prod.authentication.cursor.sh
+authenticator.cursor.sh
+downloads.cursor.com
+marketplace.cursorapi.com
+// Granular Grok / xAI hosts from the official documentation:
+api.x.ai
+console.x.ai
+accounts.x.ai
+docs.x.ai
+status.x.ai
+docs.grok.com
+auth.grok.com
+auth.grokusercontent.com
+auth.grokipedia.com
+accounts.spacexsi.com
+// Hosts outside the cursor/grok suffixes — required separately:
+anysphere-binaries.s3.us-east-1.amazonaws.com
+agent-stores.s3.amazonaws.com
+agent-stores.s3.us-east-1.amazonaws.com
+cursor.blob.core.windows.net
+//
+// Deliberately NOT included (unconfirmed data is not published):
+//   - wildcard masks (*.api5.cursor.sh, *.authentication.cursor.sh): not
+//     resolvable; covered by the cursor.sh suffix in domain-based routing;
+//   - infrastructure subdomains from CT logs (*.models.x.ai,
+//     us-central-*.api.x.ai, metrics.cursor.sh, cdn.grok.com, etc.):
+//     not listed in official documentation, covered by the suffixes;
+//   - X-account sign-in domains (x.com, twitter.com, twimg.com):
+//     absent from the official sign-in domains list.

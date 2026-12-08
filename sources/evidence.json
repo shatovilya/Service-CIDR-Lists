@@ -1,10 +1,12 @@
 {
-  "$comment": "Evidence base for verifying the network attribution of KIMI (Moonshot AI) and ZCode (Z.ai/Zhipu). Collected manually on 2026-11-15; the update_lists.sh script refreshes only the endpoint resolutions. AS names — via RIPEstat as-overview; whois — via RIPEstat whois; PTR — via DoH. Third-party aggregators (ipinfo/third-party lists) are not used as data sources.",
+  "$comment": "Evidence base for verifying the network attribution of KIMI (Moonshot AI), ZCode (Z.ai/Zhipu) and Cursor (Anysphere) + Grok/xAI (SpaceXSI). Collected manually on 2026-11-15 (Kimi/ZCode); Cursor/Grok/xAI — 2026-12-08. The update_lists.sh script refreshes only the endpoint resolutions. AS names — via RIPEstat as-overview; whois — via RIPEstat whois; PTR — via DoH. Third-party aggregators (ipinfo/third-party lists) are not used as data sources.",
   "verified_date": "2026-11-15",
   "conclusion": {
     "own_announced_prefixes_kimi": false,
     "own_announced_prefixes_zcode": false,
-    "rationale": "Neither Moonshot AI nor Zhipu/Z.AI has own verifiable announced prefixes: all the infrastructure is hosted on Alibaba Cloud (AS37963/AS45102/AS24429), ChinaNet/China Telecom IDC (AS134760/AS23724), Cloudflare and Vercel. *_cidr_ipv4.txt lists with own prefixes cannot exist; domains and current endpoint-/32s are published."
+    "own_announced_prefixes_cursor": false,
+    "own_announced_prefixes_xai": true,
+    "rationale": "Neither Moonshot AI, nor Zhipu/Z.AI, nor Anysphere (Cursor) has own verifiable announced prefixes: the infrastructure is hosted on Alibaba Cloud (AS37963/AS45102/AS24429), ChinaNet/China Telecom IDC (AS134760/AS23724), Cloudflare, AWS, Azure and Vercel. *_cidr_ipv4.txt lists with own prefixes cannot exist for them; domains and current endpoint-/32s are published. Exception — xAI / X Corp: AS63179 (whois: Twitter Inc., PeeringDB: \"xAI\") announces 69.12.56.0/21, 192.48.236.0/24, 192.48.237.0/24, 209.237.208.0/24 — this is xAI/X Corp's own datacenter infrastructure (not consumer endpoints), published as the static file Cursor/xai_own_prefixes_ipv4.txt."
   },
   "discovery_attempts": {
     "peeringdb_api": {
@@ -34,6 +36,47 @@
       "date": "2026-11-15"
     }
   ],
+  "cursor_grok_xai_audit": {
+    "verified_date": "2026-12-08",
+    "sources": [
+      {"data": "Required Domains Cursor IDE", "url": "https://cursor.com/docs/enterprise/network-configuration", "note": "Wayback snapshot 2026-09-24 (cursor.com is unreachable directly from the author's network)", "confirmed": ["cursor.com", "cursor.sh", "cursorapi.com", "cursor-cdn.com", "cursorvm.com", "api2.cursor.sh", "api3.cursor.sh", "api4.cursor.sh", "api5.cursor.sh", "agent.api5.cursor.sh", "agent.us.api5.cursor.sh", "agent.global.api5.cursor.sh", "agentn.api5.cursor.sh", "agentn.us.api5.cursor.sh", "agentn.global.api5.cursor.sh", "adminportal42.cursor.sh", "repo42.cursor.sh", "us-asia.gcpp.cursor.sh", "us-eu.gcpp.cursor.sh", "us-only.gcpp.cursor.sh", "authenticate.cursor.sh", "authentication.cursor.sh", "prod.authentication.cursor.sh", "authenticator.cursor.sh", "downloads.cursor.com", "marketplace.cursorapi.com", "anysphere-binaries.s3.us-east-1.amazonaws.com", "agent-stores.s3.amazonaws.com", "agent-stores.s3.us-east-1.amazonaws.com", "cursor.blob.core.windows.net"]},
+      {"data": "Grok Build network configuration (a Cursor-based IDE by SpaceXSI)", "url": "https://docs.grok.com/build/agents-window/enterprise/network-configuration", "note": "Wayback snapshot 2026-12-03; confirms the wildcard patterns *.cursor.com, *.cursor.sh, *.cursorapi.com, *.cursor-cdn.com, *.cursorvm.com and the hosts outside the suffixes (S3/Azure); the masks are not published — they are covered by the suffixes", "confirmed": ["cursor-cdn.com", "cursorvm.com", "agent-stores.s3.amazonaws.com", "cursor.blob.core.windows.net"]},
+      {"data": "Grok sign-in domains", "url": "https://docs.grok.com/x-subscription/sign-in-domains", "note": "Wayback snapshot 2026-12-02", "confirmed": ["accounts.x.ai", "accounts.spacexsi.com", "auth.grok.com", "auth.grokusercontent.com", "console.x.ai", "docs.grok.com", "status.x.ai", "auth.grokipedia.com"]},
+      {"data": "xAI API", "url": "https://docs.x.ai", "confirmed": ["api.x.ai", "docs.x.ai"]},
+      {"data": "Cursor cloud agent egress IPs", "url": "https://cursor.com/docs/ips.json", "note": "Wayback snapshot 2026-09-17 (version 1, modified 2026-05-29): 12 regional pools us1–us7(+p) = 416 /32 + gitEgressProxy = 3 /32; a static snapshot in Cursor/cursor_agent_egress_ipv4.txt", "confirmed": "cursor_agent_egress_ipv4.txt"}
+    ],
+    "discovery_attempts": {
+      "peeringdb_api": {
+        "queries": ["name__contains=anysphere", "name__contains=cursor", "name__contains=xai", "name__contains=x.ai", "name__contains=grok", "name__contains=spacexsi"],
+        "result": "only \"xAI\" → ASN 63179 (website x.ai); Anysphere/Cursor/Grok/SpaceXSI — empty (no own ASNs)",
+        "date": "2026-12-08"
+      },
+      "ripestat_as63179": {
+        "as_overview": "holder: TWITTER - Twitter Inc.",
+        "announced_prefixes": ["69.12.56.0/21", "192.48.236.0/24", "192.48.237.0/24", "209.237.208.0/24"],
+        "whois_prefixes": "OrgName: Twitter Inc. (all four prefixes)",
+        "interpretation": "AS63179 is registered to Twitter Inc. (X Corp); the PeeringDB \"xAI\" record reflects the ASN being used by xAI infrastructure (xAI/X Corp). The prefixes are datacenter infrastructure (not consumer endpoints: api.x.ai/grok.com resolve to Cloudflare)",
+        "date": "2026-12-08"
+      },
+      "ct_logs_crt_sh": {
+        "result": "x.ai — 112 subdomains (api/models/voice/staging, etc.), grok.com — 19, grokusercontent.com — 3 (artifacts, mcp-sandbox, auth), spacexsi.com — 2; they confirm that the services live inside the published suffixes; individual infrastructure subdomains are not included in the lists (not confirmed by documentation, covered by the suffixes)",
+        "date": "2026-12-08"
+      }
+    },
+    "excluded": [
+      {"domain": "metrics.cursor.sh", "reason": "a user observation on forum.cursor.com/t/162860, absent from official documentation; covered by the cursor.sh suffix"},
+      {"domains": ["x.com", "twitter.com", "twimg.com"], "reason": "X-account sign-in domains; absent from the official sign-in domains list"},
+      {"domains": ["*.api5.cursor.sh", "*.authentication.cursor.sh"], "reason": "wildcard masks: not resolvable; covered by the cursor.sh suffix in domain-based routing"}
+    ],
+    "endpoint_infrastructure": [
+      {"domain": "api2.cursor.sh", "ip_sample": "104.18.18.125", "prefix": "104.18.0.0/15 (Cloudflare)", "classification": "Cloudflare (shared CDN)"},
+      {"domain": "cursor.com", "ip_sample": "76.76.21.21", "prefix": "76.76.21.0/24 (Vercel)", "classification": "Vercel (shared hosting)"},
+      {"domain": "anysphere-binaries.s3.us-east-1.amazonaws.com", "ip_sample": "16.15.213.23", "classification": "AWS S3 (shared cloud)"},
+      {"domain": "cursor.blob.core.windows.net", "ip_sample": "20.209.35.129", "classification": "Azure Blob (shared cloud)"},
+      {"domain": "grok.com / api.x.ai / accounts.spacexsi.com", "ip_sample": "8.47.69.7", "classification": "Cloudflare edge (shared CDN)"},
+      {"domain": "not resolving at fixation time", "domains": ["api5.cursor.sh", "authentication.cursor.sh", "cursorapi.com", "cursorvm.com", "grokusercontent.com", "us-asia.gcpp.cursor.sh", "us-eu.gcpp.cursor.sh"], "classification": "no A records at the DoH resolvers — stay in the domain list, do not get into the endpoints"}
+    ]
+  },
   "endpoint_infrastructure": [
     {"domain": "api.moonshot.cn", "ip_sample": "8.147.223.37", "prefix": "8.147.192.0/18", "asns": ["AS37963 ALIBABA-CN-NET - Hangzhou Alibaba Advertising Co.,Ltd."], "classification": "Aliyun anti-DDoS (CNAME *.aliyunddos1022.com)"},
     {"domain": "kimi.com / kimi.moonshot.cn / platform.moonshot.cn", "ip_sample": "103.143.17.156", "prefix": "103.143.16.0/23", "asns": ["AS134760 ChinaNet-Hebei-Shijiazhuang-IDC"], "classification": "a Chinese anti-DDoS provider (whois: Hebei Sea Whale Technology Co. Ltd., netname HJ-HIDDOS)"},
