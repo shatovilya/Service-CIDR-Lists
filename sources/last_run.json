@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-12-11T20:58:31Z",
+  "run_utc": "2026-12-12T19:44:21Z",
   "kimi": {
     "domains": 10,
     "endpoints": 8
@@ -14,6 +14,6 @@
   },
   "cursor": {
     "domains": 45,
-    "endpoints": 80
+    "endpoints": 95
   }
 }
