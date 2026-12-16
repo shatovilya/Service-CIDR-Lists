@@ -1,12 +1,12 @@
 {
-  "run_utc": "2026-12-14T20:59:26Z",
+  "run_utc": "2026-12-16T00:27:02Z",
   "kimi": {
     "domains": 10,
     "endpoints": 8
   },
   "zcode": {
     "domains": 7,
-    "endpoints": 16
+    "endpoints": 15
   },
   "bitdefender": {
     "domains": 1,
@@ -14,6 +14,6 @@
   },
   "cursor": {
     "domains": 45,
-    "endpoints": 86
+    "endpoints": 78
   }
 }
