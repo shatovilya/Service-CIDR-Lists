@@ -2,16 +2,27 @@
 // Combined into a single service: Grok Build (docs.grok.com) is a Cursor-based IDE by
 // SpaceXSI; its required domains include both *.cursor.sh hosts and Grok/xAI hosts.
 //
-// Fixation sources (date 2026-12-08; cursor.com is unreachable directly
-// from this network — Wayback Machine snapshots were used):
+// Fixation sources (initial list 2026-12-08; delta 2026-12-29 after the
+// Cursor update broke sign-in with "not available in your region";
+// cursor.com is unreachable directly from this network — Wayback Machine
+// snapshots were used):
 //   - https://cursor.com/docs/enterprise/network-configuration — Cursor IDE
-//     Required Domains (snapshot 2026-09-24);
+//     Required Domains (snapshots 2026-09-24 and 2026-10-30; the latter
+//     adds accounts.spacex.ai as the new sign-in page);
 //   - https://docs.grok.com/build/agents-window/enterprise/network-configuration —
-//     Grok Build network configuration (snapshot 2026-12-03);
+//     Grok Build network configuration (snapshots 2026-12-03 and 2026-12-09;
+//     the latter adds the Grok Build TUI hosts cli-chat-proxy.grok.com,
+//     auth.x.ai, code.grok.com, assets.grok.com, storage.googleapis.com,
+//     media.x.ai and the optional docs-video hosts *.mux.com/image.mux.com);
 //   - https://docs.grok.com/x-subscription/sign-in-domains — Grok sign-in
 //     domains (snapshot 2026-12-02): accounts.x.ai, accounts.spacexsi.com,
 //     auth.grok.com, auth.grokusercontent.com, console.x.ai, docs.grok.com,
-//     status.x.ai.
+//     status.x.ai. Sign-in is mid-migration (spacexsi.com → spacex.ai /
+//     x.ai); both variants are kept so the list survives either endpoint.
+//   - Community cross-check (corroboration only, official docs remain the
+//     primary source): https://github.com/comol/ai-tools-proxy-domains
+//     (checked 2026-10-09) — independently lists accounts.spacex.ai,
+//     auth.x.ai, cli-chat-proxy.grok.com, gcpp.cursor.sh.
 // Cursor cloud agent egress IPs (ips.json) — a separate static file
 // Cursor/cursor_agent_egress_ipv4.txt; xAI / X Corp own announced prefixes
 // (AS63179) — Cursor/xai_own_prefixes_ipv4.txt (see evidence).
@@ -27,6 +38,8 @@ x.ai
 grokusercontent.com
 grokipedia.com
 spacexsi.com
+spacex.ai
+mux.com
 // Granular Cursor hosts from the official documentation (for endpoint IP resolution):
 api2.cursor.sh
 api3.cursor.sh
@@ -40,6 +53,7 @@ agentn.global.api5.cursor.sh
 agentn.us.api5.cursor.sh
 adminportal42.cursor.sh
 repo42.cursor.sh
+gcpp.cursor.sh
 us-asia.gcpp.cursor.sh
 us-eu.gcpp.cursor.sh
 us-only.gcpp.cursor.sh
@@ -55,16 +69,24 @@ console.x.ai
 accounts.x.ai
 docs.x.ai
 status.x.ai
+media.x.ai
+auth.x.ai
 docs.grok.com
 auth.grok.com
 auth.grokusercontent.com
 auth.grokipedia.com
+cli-chat-proxy.grok.com
+code.grok.com
+assets.grok.com
 accounts.spacexsi.com
+accounts.spacex.ai
+image.mux.com
 // Hosts outside the cursor/grok suffixes — required separately:
 anysphere-binaries.s3.us-east-1.amazonaws.com
 agent-stores.s3.amazonaws.com
 agent-stores.s3.us-east-1.amazonaws.com
 cursor.blob.core.windows.net
+storage.googleapis.com
 //
 // Deliberately NOT included (unconfirmed data is not published):
 //   - wildcard masks (*.api5.cursor.sh, *.authentication.cursor.sh): not
@@ -74,3 +96,9 @@ cursor.blob.core.windows.net
 //     not listed in official documentation, covered by the suffixes;
 //   - X-account sign-in domains (x.com, twitter.com, twimg.com):
 //     absent from the official sign-in domains list.
+// Note on shared third-party infrastructure: storage.googleapis.com and
+// mux.com are general Google/Mux CDNs — their IPs serve many unrelated
+// services. They are included because the official Grok Build
+// network-configuration documentation requires them (grok binary
+// install/update; docs videos — blocking mux.com only removes embedded
+// videos from the documentation pages).

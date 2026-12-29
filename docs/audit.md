@@ -61,7 +61,7 @@ rule at work.
 | Raw URLs available | **A** | curl 2026-11-16: 4/4 URLs → HTTP 200 |
 | CI updates (GitHub Actions) | **A** | workflow run success, the bot commits changes |
 
-## 5. Cursor (Anysphere) + Grok / xAI (SpaceXSI) — audit of 2026-12-08
+## 5. Cursor (Anysphere) + Grok / xAI (SpaceXSI) — audit of 2026-12-08, domains delta of 2026-12-29
 
 Combining into one service is justified: Grok Build (docs.grok.com) is
 a Cursor-based IDE by SpaceXSI; its official network configuration
@@ -72,14 +72,29 @@ includes both `*.cursor.sh` hosts and Grok/xAI hosts.
 | Data | URL | What is confirmed | Date |
 |---|---|---|---|
 | Required Domains Cursor IDE | https://cursor.com/docs/enterprise/network-configuration | 30 hosts: suffixes + api2–api5, agent*, gcpp, authentication, S3, Azure (Wayback snapshot 2026-09-24) | 2026-12-08 |
+| Required Domains Cursor IDE, refreshed | https://cursor.com/docs/enterprise/network-configuration | accounts.spacex.ai as the new sign-in page (suffix spacex.ai; Wayback snapshot 2026-10-30) | 2026-12-29 |
 | Grok Build network configuration | https://docs.grok.com/build/agents-window/enterprise/network-configuration | wildcard patterns `*.cursor.com/sh/cursorapi/cursor-cdn/cursorvm`, hosts outside the suffixes (Wayback snapshot 2026-12-03) | 2026-12-08 |
+| Grok Build network configuration, refreshed | https://docs.grok.com/build/agents-window/enterprise/network-configuration | Grok Build TUI hosts: cli-chat-proxy.grok.com (required), auth.x.ai (required), code.grok.com, assets.grok.com, storage.googleapis.com, media.x.ai; optional docs videos *.mux.com / image.mux.com (Wayback snapshot 2026-12-09) | 2026-12-29 |
 | Grok sign-in domains | https://docs.grok.com/x-subscription/sign-in-domains | accounts.x.ai, accounts.spacexsi.com, auth.grok.com, auth.grokusercontent.com, auth.grokipedia.com, console.x.ai, docs.grok.com, status.x.ai (Wayback snapshot 2026-12-02) | 2026-12-08 |
 | xAI API | https://docs.x.ai | api.x.ai, docs.x.ai | 2026-12-08 |
 | Cursor agent egress IPs | https://cursor.com/docs/ips.json | 419 /32: 12 pools us1–us7(+p) + gitEgressProxy (version 1, modified 2026-05-29; Wayback snapshot 2026-09-17) | 2026-12-08 |
 
+Community cross-check (corroboration only, not a data source per the
+repo policy): https://github.com/comol/ai-tools-proxy-domains
+(checked 2026-10-09) — independently lists accounts.spacex.ai,
+auth.x.ai, cli-chat-proxy.grok.com, gcpp.cursor.sh; matches the
+official snapshots above.
+
 Wayback snapshots were used because cursor.com is not directly
 reachable from the author's network (timeout) — precisely the case
 these lists exist for.
+
+The 2026-12-29 delta fixes the "Cursor is not available in your
+region" error appearing after the Cursor update of that day: the
+updated client requires the new sign-in host accounts.spacex.ai and
+the Grok Build TUI hosts, which were missing from the 2026-12-08
+list. Sign-in is mid-migration (spacexsi.com → spacex.ai / x.ai);
+both variants are kept in the list.
 
 ### 5.2. Deliberately NOT included (unconfirmed data is not published)
 
@@ -125,6 +140,6 @@ these lists exist for.
 | Check | Status | Note |
 |---|---|---|
 | Domains — confirmed by documentation | D | §5.1, sources/cursor.domains |
-| Hosts without A records don't get into endpoints, stay in the domain list | B | api5.cursor.sh, cursorapi.com, cursorvm.com, grokusercontent.com, us-asia/us-eu.gcpp.cursor.sh — same as the upstream gseldon list |
+| Hosts without A records don't get into endpoints, stay in the domain list | B | api5.cursor.sh, cursorapi.com, cursorvm.com, grokusercontent.com, gcpp.cursor.sh, us-asia/us-eu.gcpp.cursor.sh — same as the upstream gseldon list |
 | xAI own prefixes documented and separated from the endpoints | D | §5.3, RIPEstat/whois/PeeringDB |
 | Endpoint IPs validated (no private/reserved/FakeIP) | B | python check 2026-12-08: the file is clean |
